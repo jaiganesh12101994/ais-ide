@@ -1,0 +1,210 @@
+{
+  "name": "ais-agent",
+  "displayName": "%displayName%",
+  "description": "%description%",
+  "version": "0.1.0",
+  "publisher": "aiside",
+  "license": "MIT",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jaiganesh12101994/ais-ide.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jaiganesh12101994/ais-ide/issues"
+  },
+  "homepage": "https://github.com/jaiganesh12101994/ais-ide",
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "main": "./out/extension",
+  "categories": [
+    "AI",
+    "Other"
+  ],
+  "extensionKind": [
+    "ui"
+  ],
+  "activationEvents": [
+    "onView:aisAgent.chatView",
+    "onStartupFinished"
+  ],
+  "capabilities": {
+    "virtualWorkspaces": false,
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "%untrustedWorkspaces.description%"
+    }
+  },
+  "contributes": {
+    "viewsContainers": {
+      "secondarySidebar": [
+        {
+          "id": "aisAgent",
+          "title": "%viewsContainer.title%",
+          "icon": "media/ais-agent.svg"
+        }
+      ]
+    },
+    "views": {
+      "aisAgent": [
+        {
+          "type": "webview",
+          "id": "aisAgent.chatView",
+          "name": "%view.name%"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "aisAgent.restartEngine",
+        "title": "%command.restartEngine%",
+        "category": "%command.category%"
+      },
+      {
+        "command": "aisAgent.showLog",
+        "title": "%command.showLog%",
+        "category": "%command.category%"
+      },
+      {
+        "command": "aisAgent.manageProviders",
+        "title": "%command.manageProviders%",
+        "category": "%command.category%"
+      },
+      {
+        "command": "aisAgent.manageAllowedActions",
+        "title": "%command.manageAllowedActions%",
+        "category": "%command.category%"
+      },
+      {
+        "command": "aisAgent.undoLastChange",
+        "title": "%command.undoLastChange%",
+        "category": "%command.category%"
+      },
+      {
+        "command": "aisAgent.askAgent",
+        "title": "%command.askAgent%",
+        "category": "%command.category%"
+      },
+      {
+        "command": "aisAgent.addFileToPrompt",
+        "title": "%command.addFileToPrompt%",
+        "category": "%command.category%"
+      },
+      {
+        "command": "aisAgent.fixProblem",
+        "title": "%command.fixProblem%",
+        "category": "%command.category%"
+      },
+      {
+        "command": "aisAgent.editProjectRules",
+        "title": "%command.editProjectRules%",
+        "category": "%command.category%"
+      },
+      {
+        "command": "aisAgent.newConversation",
+        "title": "%command.newConversation%",
+        "category": "%command.category%",
+        "icon": "$(add)"
+      },
+      {
+        "command": "aisAgent.showHistory",
+        "title": "%command.showHistory%",
+        "category": "%command.category%",
+        "icon": "$(history)"
+      },
+      {
+        "command": "aisAgent.showSettings",
+        "title": "%command.showSettings%",
+        "category": "%command.category%",
+        "icon": "$(settings-gear)"
+      }
+    ],
+    "configuration": {
+      "title": "%configuration.title%",
+      "properties": {
+        "aisAgent.ollama.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "%config.ollama.enabled%"
+        },
+        "aisAgent.ollama.url": {
+          "type": "string",
+          "default": "http://127.0.0.1:11434",
+          "description": "%config.ollama.url%"
+        },
+        "aisAgent.freeModels": {
+          "type": "boolean",
+          "default": true,
+          "description": "%config.freeModels%"
+        }
+      }
+    },
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "aisAgent.addFileToPrompt",
+          "when": "false"
+        },
+        {
+          "command": "aisAgent.fixProblem",
+          "when": "false"
+        },
+        {
+          "command": "aisAgent.editProjectRules",
+          "when": "workbenchState != empty"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "aisAgent.askAgent",
+          "group": "0_aisAgent@1"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "aisAgent.addFileToPrompt",
+          "group": "0_aisAgent@1"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "aisAgent.newConversation",
+          "when": "view == aisAgent.chatView",
+          "group": "navigation@1"
+        },
+        {
+          "command": "aisAgent.showHistory",
+          "when": "view == aisAgent.chatView",
+          "group": "navigation@2"
+        },
+        {
+          "command": "aisAgent.showSettings",
+          "when": "view == aisAgent.chatView",
+          "group": "navigation@3"
+        }
+      ]
+    },
+    "configurationDefaults": {
+      "chat.disableAIFeatures": true,
+      "workbench.secondarySideBar.defaultVisibility": "visible"
+    }
+  },
+  "scripts": {
+    "compile": "gulp compile-extension:ais-agent && pnpm run build-webview",
+    "watch": "pnpm run build-webview && gulp watch-extension:ais-agent",
+    "build-ext": "node ../../node_modules/gulp/bin/gulp.js --gulpfile ../../build/gulpfile.extensions.mjs compile-extension:ais-agent ./tsconfig.json",
+    "build-webview": "node ./esbuild.webview.mts",
+    "download-engine": "node ./scripts/downloadEngine.mts"
+  },
+  "devDependencies": {
+    "@types/markdown-it": "^14.1.2",
+    "@types/node": "24.x",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@types/vscode-webview": "^1.57.0",
+    "markdown-it": "^14.2.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  }
+}

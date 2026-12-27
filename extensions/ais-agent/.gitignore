@@ -1,0 +1,7 @@
+# Built panel files
+media/*.js
+media/*.css
+
+# The engine program is downloaded by `pnpm run download-engine`, never committed
+bin/
+.engine-cache/

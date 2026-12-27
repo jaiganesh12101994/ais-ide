@@ -1,0 +1,15 @@
+{
+	"$comment": "Pinned OpenCode engine bundled with AIS Agent. Change the version and every sha256 together, from the release's SHA256SUMS file, after testing the new version.",
+	"name": "opencode",
+	"version": "2.4.5",
+	"license": "MIT",
+	"releaseUrl": "https://github.com/anomalyco/opencode/releases/download/v2.4.5/",
+	"assets": {
+		"win32-x64": { "file": "opencode-windows-x64-baseline.zip", "sha256": "ed2ae9dc00d7f268bc96f456eb4d61297a0001a12d3eeaf87dd115bffc9bb0a8", "binary": "opencode.exe" },
+		"win32-arm64": { "file": "opencode-windows-arm64.zip", "sha256": "17c6f93af9dd402948c441166b5232798a647de3790594bb918ce1ee889de04f", "binary": "opencode.exe" },
+		"darwin-x64": { "file": "opencode-darwin-x64-baseline.zip", "sha256": "c57a442a1ccc2a3e0a5c841710bbf056c2a1ded2478736a275b557cc71e29a9b", "binary": "opencode" },
+		"darwin-arm64": { "file": "opencode-darwin-arm64.zip", "sha256": "97077ee772f5ec5f6a5ab9c8365b1022c3fe83368f4aec83d38eb544dfb3400e", "binary": "opencode" },
+		"linux-x64": { "file": "opencode-linux-x64-baseline.tar.gz", "sha256": "51a439e5522d4dd05c2ac8e97cf3cfddeffdc3d4116f644acb901741d940fdff", "binary": "opencode" },
+		"linux-arm64": { "file": "opencode-linux-arm64.tar.gz", "sha256": "d9728b00903624972871c9c19d5c66a1851f8499d532c93666acf5a465454a5e", "binary": "opencode" }
+	}
+}

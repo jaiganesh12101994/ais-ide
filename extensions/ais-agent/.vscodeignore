@@ -1,0 +1,13 @@
+src/**
+webview-src/**
+scripts/**
+test/**
+tsconfig*.json
+**/*.tsbuildinfo
+esbuild*.mts
+.gitignore
+.engine-cache/**
+# The product build adds the engine for the target platform only (see build/gulpfile.vscode.ts).
+bin/**
+node_modules/**
+engine.json
